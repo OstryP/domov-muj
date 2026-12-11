@@ -292,14 +292,6 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
 .box-ai .bub{display:block;background:rgba(127,194,236,.18);border-radius:10px 10px 10px 2px;padding:6px 10px;margin-bottom:6px;width:84%}
 .box-ai .bub.r{margin-left:auto;background:rgba(255,255,255,.1);border-radius:10px 10px 2px 10px}
 .box-ai .lock{position:absolute;top:-11px;right:12px;background:var(--tb);padding:0 8px;color:#F2C066}
-.mosaic{position:absolute;inset:0;bottom:auto;height:62%;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;z-index:-2}
-.mosaic img{width:100%;height:100%;object-fit:cover}
-.mosaic img:first-child{grid-row:span 2}
-.vis::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--tb) 0,var(--tb) 38%,rgba(48,41,58,0) 56%)}
-.ins{display:flex;gap:14px;margin:auto 0 18px;align-self:flex-end}
-.ins img{width:170px;height:110px;object-fit:contain;background:#FBFAF5;border:5px solid #FBFAF5;box-shadow:0 8px 18px rgba(0,0,0,.5)}
-.ins img:first-child{transform:rotate(-3deg)}
-.ins img:last-child{transform:rotate(2.5deg)}
 .works-note{margin:18px 0 0;font:600 13.5px/1.45 "DM UI",system-ui,sans-serif;color:var(--ink-2)}
 
 /* ---------- footer (C) ---------- */
@@ -349,13 +341,8 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
   .w{min-height:250px}
   .w.img{min-height:320px}
   .w.feat{min-height:420px}
-  .w.vis{min-height:0;padding-top:0}
-  .w.vis .mosaic{position:relative;inset:auto;height:220px;margin:0 -22px;z-index:0}
-  .w.vis::after{display:none}
-  .w.vis .ins{margin:-46px 0 16px;position:relative;z-index:1}
   .w.img::after{background:linear-gradient(0deg,rgba(8,15,19,.97) 0,rgba(8,15,19,.88) 48%,rgba(8,15,19,0) 82%)}
   .w.c2 h3{font-size:31px}
-  .ins img{width:120px;height:80px}
   .foot{margin-top:80px;padding-top:60px}
 }
 
@@ -398,13 +385,6 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
 .clip img{width:100%;height:auto}
 .clip figcaption{position:absolute;left:8px;top:8px;font:600 12px "DM UI",system-ui,sans-serif;color:#F1F4F4;background:rgba(10,20,25,.72);padding:2px 9px;border-radius:999px}
 .w .huge.place{font-size:clamp(46px,4.2vw,60px);line-height:.92;white-space:normal}
-.w.vis{padding-top:0;min-height:0;justify-content:flex-start}
-.w.vis > *{flex:none}
-.w.vis .mosaic{position:relative;inset:auto;width:auto;height:230px;margin:0 -22px;z-index:0;overflow:hidden;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
-.w.vis .mosaic img{min-height:0}
-.w.vis::after{display:none}
-.w.vis .ins{position:relative;right:auto;bottom:auto;align-self:flex-end;margin:-52px 0 14px;z-index:1}
-.w.vis .ins img{width:150px;height:96px}
 @media (max-width:1060px){
   .c3,.c4{grid-column:span 2}
 }
@@ -569,8 +549,8 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
 .works{grid-auto-flow:dense}
 @media (min-width:1500px){
   .w.anim{grid-column:span 6}
-  .w.vis{grid-column:span 4}
-  .w.tf{grid-row:span 2}
+  .w.photos{grid-column:span 6}
+  .w.epd{grid-row:span 2}
 }
 @media (max-width:1060px){
   .w.anim{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
@@ -592,7 +572,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
 .portrait.photo{background:#1B2328}
 .portrait.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.45) translate(calc(50% - var(--fx,50%)),calc(50% - var(--fy,45%)))}
 .portrait:not(.photo){display:grid;place-items:center}
-.portrait .ini{font:900 62px/1 "DM Display",sans-serif;color:var(--r)}
+.portrait .ini{font:900 50px/1 "DM Display",sans-serif;color:var(--r);letter-spacing:.01em}
 .person .p-body h3{grid-row:1;grid-column:1;margin:4px 0 8px}
 .person .p-body > p{grid-row:2;grid-column:1;margin:0 0 14px}
 .person .pts{grid-row:3;grid-column:1/-1;margin-top:4px}
@@ -600,7 +580,45 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
 @media (max-width:760px){
   .person{grid-template-columns:minmax(0,1fr) 100px;column-gap:14px}
   .portrait{width:100px;height:100px}
-  .portrait .ini{font-size:52px}
+  .portrait .ini{font-size:42px}
+}
+
+/* e-ink UI: the screen design shown in a simple e-paper device frame */
+.w.epd{justify-content:flex-start}
+.epd-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin:0 0 18px;min-height:0}
+.epd-dev{width:100%;max-width:520px;padding:12px 12px 16px;border-radius:14px;background:#3A4248;border:1.5px solid rgba(241,244,244,.35);box-shadow:0 14px 26px -14px rgba(0,0,0,.7)}
+.epd-dev img{display:block;width:100%;height:auto;border-radius:3px;background:#F4F3EE;filter:grayscale(1) contrast(1.05)}
+/* graphic design: two covers and two applied pieces */
+.w.gfx{padding-top:0;justify-content:flex-start}
+.gfx-stage{position:relative;overflow:hidden;width:calc(100% + 44px);min-height:270px;margin:0 -22px 16px;flex:1 1 270px}
+.g-bb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.g-covers{position:absolute;left:5%;top:15%;height:min(72%,240px);display:flex;align-items:flex-start}
+.g-covers img{height:100%;width:auto;border:3px solid #FBFAF5;box-shadow:0 12px 22px -8px rgba(0,0,0,.65)}
+.g-bro{transform:rotate(-4deg)}
+.g-zam{margin-left:-18px;margin-top:5%;transform:rotate(3deg);background:#fff}
+.g-enc{position:absolute;right:4%;bottom:6%;width:34%;height:auto;border:3px solid #FBFAF5;box-shadow:0 12px 22px -8px rgba(0,0,0,.65);transform:rotate(-2deg)}
+/* photography: one collage of the six photos */
+.w.photos{padding-top:0;justify-content:flex-start}
+.ph-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1.3fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:4px;height:380px;margin:0 -22px 16px;flex:none}
+.ph-grid img{width:100%;height:100%;min-height:0;object-fit:cover}
+.p-aerial{grid-column:1;grid-row:1/3;object-position:35% 40%}
+.p-dancer{grid-column:2;grid-row:1/3;object-position:50% 30%}
+.p-slam{grid-column:3;grid-row:1;object-position:50% 45%} .p-muzeum{grid-column:3;grid-row:2;object-position:70% 50%}
+.p-cyber{grid-column:4;grid-row:1;object-position:40% 40%} .p-slam2{grid-column:4;grid-row:2;object-position:75% 55%}
+.w.photos h3{margin-top:4px}
+@media (min-width:1500px){
+  .ph-grid{height:430px}
+}
+@media (max-width:760px){
+  .gfx-stage{flex:none;min-height:260px}
+  .g-covers{height:60%;top:20%}
+  .g-enc{width:32%}
+  .ph-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:150px 110px 110px 120px;height:auto}
+  .p-aerial{grid-column:1/3;grid-row:1}
+  .p-dancer{grid-column:1;grid-row:2/4}
+  .p-slam{grid-column:2;grid-row:2} .p-muzeum{grid-column:2;grid-row:3}
+  .p-cyber{grid-column:1;grid-row:4} .p-slam2{grid-column:2;grid-row:4}
+  .w.photos h3{margin-top:6px}
 }
 </style>
 </head>
@@ -649,14 +667,14 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
           <h3><span class="ico"><svg><use href="#i-vh"/></svg></span>Odborný vhled</h3>
           <div class="where">pracovna</div>
           <p class="ex">Právo nájmu a kauce, státní podpora v praxi, práce s daty a výpočty.</p>
-          <ul class="who"><li class="main"><i>§</i>právnička</li><li class="main"><i>PO</i>Pavel</li><li class="some"><i>AŽ</i>Adam Ž.<span class="sr"> (zkušenost)</span></li><li class="some"><i>OJ</i>Ondřej<span class="sr"> (zkušenost)</span></li><li class="some"><i>AM</i>Adam M.<span class="sr"> (zkušenost)</span></li><li class="some"><i>DN</i>David<span class="sr"> (zkušenost)</span></li></ul>
+          <ul class="who"><li class="main"><i>EP</i>Eliška</li><li class="main"><i>PO</i>Pavel</li><li class="some"><i>AŽ</i>Adam Ž.<span class="sr"> (zkušenost)</span></li><li class="some"><i>OJ</i>Ondřej<span class="sr"> (zkušenost)</span></li><li class="some"><i>AM</i>Adam M.<span class="sr"> (zkušenost)</span></li><li class="some"><i>DN</i>David<span class="sr"> (zkušenost)</span></li></ul>
         </div>
         <div class="room r-ko">
           <span class="gap" aria-hidden="true"></span><span class="leaf" aria-hidden="true"></span>
           <svg class="furn" viewBox="0 0 78 52" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="4" width="40" height="28"/><path d="M14 12h26M14 19h18M28 32v18M18 50l10-18 10 18"/><path d="M56 16l16-8v28l-16-8z"/><path d="M56 16h-4v12h4"/></g></svg>
           <h3><span class="ico"><svg><use href="#i-ko"/></svg></span>Komunikace</h3>
           <div class="where">předsíň, kudy chodí lidé</div>
-          <p class="ex">Akce pro studenty, sociální sítě, merch, výuka, fotky a video.</p>
+          <p class="ex">Akce pro studenty, grafika a merch, výuka, fotky a video.</p>
           <ul class="who"><li class="main"><i>DN</i>David</li><li class="main"><i>AM</i>Adam M.</li><li class="some"><i>PO</i>Pavel<span class="sr"> (zkušenost)</span></li><li class="some"><i>OJ</i>Ondřej<span class="sr"> (zkušenost)</span></li></ul>
         </div>
         <div class="room r-zk">
@@ -664,7 +682,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
           <h3><span class="ico"><svg><use href="#i-zk"/></svg></span>Vlastní zkušenost</h3>
           <div class="where">obývák, tady jsme všichni</div>
           <p class="ex">Koleje, podnájmy, sdílené byty, první nájem po škole, úvahy o koupi.</p>
-          <ul class="who"><li class="main"><i>PO</i>Pavel</li><li class="main"><i>OJ</i>Ondřej</li><li class="main"><i>AŽ</i>Adam Ž.</li><li class="main"><i>AM</i>Adam M.</li><li class="main"><i>DN</i>David</li><li class="main"><i>§</i>právnička</li></ul>
+          <ul class="who"><li class="main"><i>PO</i>Pavel</li><li class="main"><i>OJ</i>Ondřej</li><li class="main"><i>AŽ</i>Adam Ž.</li><li class="main"><i>AM</i>Adam M.</li><li class="main"><i>DN</i>David</li><li class="main"><i>EP</i>Eliška</li></ul>
         </div>
       </div>
       <div class="ground" aria-hidden="true"></div>
@@ -848,7 +866,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         <div class="p-body">
           <h3>Adam Meszároš</h3>
           <p>Student 3. ročníku Softwarového inženýrství na Masarykově univerzitě. Spojuje vývoj s designem.</p>
-          <ul class="pts"><li>navrhuje a vyrábí univerzitní merch</li><li>sociální sítě pro MUNI</li><li>design a vývoj uživatelského rozhraní</li></ul>
+          <ul class="pts"><li>grafický designér na MUNI: brožura Studuj na FI, strategický záměr fakulty i merch</li><li>fotí na volné noze konference, akce a koncerty</li><li>design a vývoj rozhraní, od mobilních aplikací po e-ink displeje</li></ul>
           <div class="p-rooms" data-rooms="dv ~vh ko zk"><svg class="mini" role="img" aria-label="Plánek domu"></svg><ul class="rtags"></ul></div>
         </div>
       </article>
@@ -862,10 +880,11 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         </div>
       </article>
       <article class="person">
-        <div class="portrait r-vh"><span class="ini" aria-hidden="true">§</span></div>
+        <div class="portrait photo r-vh" style="--fx:52%;--fy:42%"><img src="img/team-eliska.jpg" width="480" height="480" alt="Portrét: Eliška Pavlíková"></div>
         <div class="p-body">
-          <h3>Právnička</h3>
-          <p><span class="todo">jméno doplníme</span></p>
+          <h3>Eliška Pavlíková</h3>
+          <p>Studentka 3. ročníku na Masarykově univerzitě: právo, environmentální studia a mezinárodní vztahy. Pohlídá, aby návrh obstál i právně.</p>
+          <ul class="pts"><li>právní věda: nájemní smlouvy, kauce a podmínky podpory</li><li>viceprezidentka pro Professional Development ve spolku ELSA (evropská asociace studentů práva)</li><li><a href="https://is.muni.cz/th/bdut6/" target="_blank" rel="noopener noreferrer">bakalářská práce</a> na Právnické fakultě MU</li></ul>
           <div class="p-rooms" data-rooms="vh zk"><svg class="mini" role="img" aria-label="Plánek domu"></svg><ul class="rtags"></ul></div>
         </div>
       </article>
@@ -1039,6 +1058,13 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
           <figcaption>MacroMaker</figcaption>
         </figure>
       </article>
+      <!-- 7b -->
+      <article class="w c2 t1 epd">
+        <div class="epd-stage"><div class="epd-dev"><img src="img/adam-m-epd-ui.png" width="800" height="450" alt="Návrh obrazovky pro e-papírový displej: stavový řádek a dlaždice Alarm, Timer, Spotify a Weather"></div></div>
+        <span class="kind">vlastní projekt · veřejný kód</span>
+        <h3>UI knihovna pro e-ink displeje</h3>
+        <p>Dotykové rozhraní pro e-papírové displeje s ESP32, od návrhu ve Figmě po kód v C. <a href="https://github.com/tommesaros/EPD-UI-Lib" target="_blank" rel="noopener noreferrer">Kód</a>, <a href="https://youtu.be/0oKPSs4F_3k" target="_blank" rel="noopener noreferrer">Ukázka</a></p>
+      </article>
       <!-- 10 -->
       <article class="w c2 t4 tf">
         <img class="tf-crowd" src="img/techfest-dav.jpg" width="750" height="1000" alt="Večerní dav lidí před osvětleným pódiem na techfestu, pohled shora">
@@ -1056,17 +1082,33 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         <h3>First LEGO League</h3>
         <p>Robotická soutěž, kde nestačí postavit robota: tým navrhne výzkum a řešení a obhájí je před porotou. Došli jsme až na mistrovství světa.</p>
       </article>
-      <!-- 12 -->
-      <article class="w vis c4 t3">
-        <div class="mosaic">
-          <img src="img/old-signs.jpg" width="800" height="534" alt="Žlutá směrovka připevněná ke kmeni stromu">
-          <img src="img/old-lift.jpg" width="700" height="467" alt="Červený kotouč starého vleku proti korunám smrků">
-          <img src="img/snowcat.jpg" width="900" height="601" alt="Oranžová rolba ve sněhu před lesem">
+      <!-- 12b -->
+      <article class="w c2 t1 gfx">
+        <div class="gfx-stage">
+          <img class="g-bb" src="img/adam-m-bb.jpg" width="1000" height="562" alt="Plakáty BigBand Lanškroun na zdi">
+          <div class="g-covers">
+            <img class="g-bro" src="img/adam-m-bro.jpg" width="705" height="1000" alt="Obálka brožury Studuj na Fakultě informatiky">
+            <img class="g-zam" src="img/adam-m-zam.jpg" width="708" height="1000" alt="Obálka strategického záměru fakulty 2024–2028">
+          </div>
+          <img class="g-enc" src="img/adam-m-enc.jpg" width="1000" height="562" alt="Web Encyklopedie Brna na notebooku">
+        </div>
+        <span class="kind">grafický design</span>
+        <h3>Grafika a vizuální identity</h3>
+        <p>Brožura Studuj na FI, strategický záměr fakulty, vizuální identity pro BigBand Lanškroun a Encyklopedii Brna. Z informací umíme udělat něco, co lidé chtějí číst.</p>
+      </article>
+      <!-- 12a -->
+      <article class="w c4 t3 photos">
+        <div class="ph-grid">
+          <img class="p-aerial" src="img/adam-m-aerial.jpg" width="1000" height="665" alt="Akrobatka na kruhu nad jevištěm v modrém světle">
+          <img class="p-dancer" src="img/adam-m-dancer.jpg" width="665" height="1000" alt="Tanečnice v modrém světle a mlze">
+          <img class="p-slam" src="img/adam-m-slam.jpg" width="1000" height="667" alt="Slam poetka na pódiu před publikem">
+          <img class="p-muzeum" src="img/adam-m-muzeum.jpg" width="1000" height="667" alt="Promo snímek v oranžovém neonovém světle">
+          <img class="p-cyber" src="img/adam-m-cybercon.jpg" width="1000" height="667" alt="Řečník na pódiu konference se zeleným logem">
+          <img class="p-slam2" src="img/adam-m-slam-2.jpg" width="1000" height="667" alt="Účinkující sedí na jevišti v teplém světle reflektoru">
         </div>
         <span class="kind">vlastní tvorba</span>
-        <div class="ins"><img src="img/ptacek-kloboucek.png" width="900" height="563" alt="Animace Ptáček Klobouček: dva kreslení ptáčci s kloboučky"><img src="img/hoopoe-koncept.jpg" width="900" height="637" alt="Tužkové skici dudka, koncept pro 3D model"></div>
-        <h3>Fotografie, animace a merch</h3>
-        <p>Fotografické projekty, krátká animace Ptáček Klobouček, koncepty postav a univerzitní merch: vizuály pro kampaň si uděláme sami. <span class="todo">foto merche doplníme</span></p>
+        <h3>Fotografie a promo</h3>
+        <p>Fotíme akce a promo, od dne otevřených dveří FI MUNI po divadlo a slam poetry. Vizuály pro kampaň si uděláme sami.</p>
       </article>
     </div>
     <p class="works-note">Čárkovaně orámované štítky označují obrázky a údaje, které ještě doplníme.</p>
