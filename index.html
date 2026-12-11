@@ -242,7 +242,6 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
    linear-gradient(var(--r),var(--r)) top right/18px 2px no-repeat,linear-gradient(var(--r),var(--r)) top right/2px 18px no-repeat,
    linear-gradient(var(--r),var(--r)) bottom left/18px 2px no-repeat,linear-gradient(var(--r),var(--r)) bottom left/2px 18px no-repeat,
    linear-gradient(var(--r),var(--r)) bottom right/18px 2px no-repeat,linear-gradient(var(--r),var(--r)) bottom right/2px 18px no-repeat}
-.portrait .ph{position:absolute;top:20px;right:22px;font:italic 600 12px "DM UI",system-ui,sans-serif;color:var(--ink-2)}
 .p-body{padding:20px 22px 20px;display:flex;flex-direction:column;flex:1}
 .p-body h3{font:900 32px/1 "DM Display",system-ui,sans-serif;margin:0 0 10px}
 .p-body > p{margin:0 0 12px;font-size:16px;line-height:1.5;color:var(--ink-2)}
@@ -594,6 +593,14 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
   .drn-viz{flex:none;min-height:0;height:auto;aspect-ratio:13/12}
   .anim-text h3{font-size:31px}
 }
+
+/* team portraits: the photo fills the frame, cropped to the face; one shared soft vignette and the role-coloured corner marks */
+.portrait{height:320px}
+.portrait.photo{background:#1B2328}
+.portrait.photo::before{display:none}
+.portrait.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+.portrait.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 110% at 50% 38%,transparent 58%,rgba(8,15,19,.26) 100%)}
+.portrait.photo .vf{z-index:1;opacity:.85}
 </style>
 </head>
 <body>
@@ -809,7 +816,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
     </div>
     <div class="cards">
       <article class="person">
-        <div class="portrait r-dv"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">PO</span><span class="ph">fotku doplníme</span></div>
+        <div class="portrait photo r-dv" style="--pos:50% 35%"><img src="img/team-pavel.jpg" width="480" height="480" alt="Portrét: Pavel Ostrý"><span class="vf"></span></div>
         <div class="p-body">
           <h3>Pavel Ostrý</h3>
           <p>Vystudoval Informační bezpečnost na VUT v Brně, půldruhého roku vyvíjel v SAP a teď začíná podnikat. Vede tým a nejraději staví s AI agenty.</p>
@@ -818,7 +825,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         </div>
       </article>
       <article class="person">
-        <div class="portrait r-dv"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">OJ</span><span class="ph">fotku doplníme</span></div>
+        <div class="portrait photo r-dv" style="--pos:50% 28%"><img src="img/team-ondrej.jpg" width="480" height="480" alt="Portrét: Ondřej Ježek"><span class="vf"></span></div>
         <div class="p-body">
           <h3>Ondřej Ježek</h3>
           <p>DevOps Engineer v NÚKIB, vystudoval softwarové inženýrství na Masarykově univerzitě. Postará se, aby prototyp běžel spolehlivě a bezpečně.</p>
@@ -827,7 +834,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         </div>
       </article>
       <article class="person">
-        <div class="portrait r-dv"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">AŽ</span><span class="ph">fotku doplníme</span></div>
+        <div class="portrait photo r-dv" style="--pos:50% 22%"><img src="img/team-adam-z.jpg" width="480" height="480" alt="Portrét: Adam Žák"><span class="vf"></span></div>
         <div class="p-body">
           <h3>Adam Žák</h3>
           <p>Student 3. ročníku Umělé inteligence na Matematicko-fyzikální fakultě Univerzity Karlovy. Rád staví systémy, kde se potkává matematika s praxí.</p>
@@ -836,7 +843,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         </div>
       </article>
       <article class="person">
-        <div class="portrait r-ko"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">AM</span><span class="ph">fotku doplníme</span></div>
+        <div class="portrait photo r-ko" style="--pos:50% 30%"><img src="img/team-adam-m.jpg" width="480" height="480" alt="Portrét: Adam Meszároš"><span class="vf"></span></div>
         <div class="p-body">
           <h3>Adam Meszároš</h3>
           <p>Student 3. ročníku Softwarového inženýrství na Masarykově univerzitě. Spojuje vývoj s designem.</p>
@@ -845,7 +852,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         </div>
       </article>
       <article class="person">
-        <div class="portrait r-ko"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">DN</span><span class="ph">fotku doplníme</span></div>
+        <div class="portrait photo r-ko" style="--pos:50% 8%"><img src="img/team-david.jpg" width="480" height="480" alt="Portrét: David Novák"><span class="vf"></span></div>
         <div class="p-body">
           <h3>David Novák</h3>
           <p>Testovací a validační inženýr. Ověří, že věci fungují, a postará se, aby se o nich lidé dozvěděli.</p>
@@ -854,7 +861,7 @@ h2{font-size:clamp(46px,6vw,84px);line-height:1}
         </div>
       </article>
       <article class="person">
-        <div class="portrait r-vh"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">§</span><span class="ph">fotku doplníme</span></div>
+        <div class="portrait r-vh"><span class="vf"></span><svg class="sil" viewBox="0 0 132 160" aria-hidden="true"><path d="M66 18a28 28 0 1 1 0 56a28 28 0 1 1 0-56zM8 160c4-40 28-66 58-66s54 26 58 66z"/></svg><span class="ini" aria-hidden="true">§</span></div>
         <div class="p-body">
           <h3>Právnička</h3>
           <p><span class="todo">jméno doplníme</span></p>
